@@ -6,3 +6,4 @@
 | 2026-12-28 | StockPicker | https://ehabgmagency-del.github.io/stockpicker/ | https://github.com/ehabgmagency-del/stockpicker | stock and finish picker, EN + AR |
 | 2026-12-28 | LabelSize | https://ehabgmagency-del.github.io/labelsize/ | https://github.com/ehabgmagency-del/labelsize | label size calculator, EN + AR |
 | 2026-12-28 | Flyer sizes | https://ehabgmagency-del.github.io/flyer-sizes/ | https://github.com/ehabgmagency-del/flyer-sizes | flyer sizes in mm/in/pixels at any DPI, bleed, DL-envelope fold check, EN + AR |
+| 2026-12-28 | Loan & instalment calculator | https://ehabgmagency-del.github.io/projects/loan-payment/ | https://github.com/ehabgmagency-del/projects (folder `loan-payment/`) | money: payment, total interest, effective annual cost, flat vs reducing, yearly schedule, EN + AR. First project under the shared `projects` repo; hub at https://ehabgmagency-del.github.io/projects/ |

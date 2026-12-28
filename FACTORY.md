@@ -1,26 +1,31 @@
 # EhabGM project factory
 
-Rule: one **standalone project** per run, not a page in a bigger site. Each project is its own public GitHub repo, its own Pages URL, English by default with an Arabic toggle, and every page credits EhabGM and links to https://www.ehabgmagency.online.
+Rule: one **standalone project** per run, not a page in a bigger site. Each project is its own folder inside the public repo `ehabgmagency-del/projects`, served at `https://ehabgmagency-del.github.io/projects/<slug>/`, English by default with an Arabic toggle, and every page credits EhabGM and links to https://www.ehabgmagency.online.
+
+The first four tools (PrintCheck, StockPicker, LabelSize, Flyer sizes) live in their own repos from before this rule. Do not move or touch them.
 
 ## Layout
-- `_shared/style.css`, `_shared/i18n.js` — copied into every project so each repo stays self-contained.
+- `_shared/style.css`, `_shared/i18n.js` — copied into every project so each folder stays self-contained.
 - `<slug>/` — one project: `index.html` + `style.css` + `i18n.js`. No build step, no dependencies, no server.
 - `factory/new-project.sh <slug> "<Title>"` — scaffolds a new project.
-- `factory/publish.sh <project-dir> <repo-name> "<description>"` — creates the repo, pushes, enables Pages.
+- `factory/publish-folder.sh <project-dir> <slug> "<Title EN>" "<Title AR>" "<desc EN>" "<desc AR>" "<Tag EN>" "<Tag AR>"` — copies the folder into the `projects` repo, adds its card to the hub index, pushes.
 
 ## Rules that keep it honest
 1. The tool must work offline in the browser. No fake data, no lorem, no "coming soon".
 2. Numbers shown to the user must be computed, not invented. If a fact cannot be computed (a price, a turnaround), the tool does not state it.
-3. English copy and Arabic copy are both written, not machine-flipped. Arabic gets `dir="rtl"` and isolated numerals (`<bdi>` or U+2066/U+2069) so dimensions never reverse.
+3. English copy and Arabic copy are both written, not machine-flipped. Arabic gets `dir="rtl"` and isolated numerals (`<bdi>` or U+2066/U+2069) so numbers, percentages and units never reverse or double up.
 4. Minimum content per project: the tool itself, a 2-paragraph explainer of the principle behind it, and a footer with the real address/WhatsApp.
-5. Every page carries the visible credit `Made by EhabGM` / `صنع بواسطة EhabGM` in the footer, and the footer brand reads **EhabGM & El7elm** (the merged brand, `&amp;` in HTML), with the credit line beneath it.
+5. Every page carries the visible credit `Made by EhabGM` / `صنع بواسطة EhabGM` in the footer, and the footer brand reads **EhabGM & El7elm** (the merged brand, `&amp;` in HTML), with the credit line beneath it, WhatsApp +20 1022679250 and ehab@ehabgm.space.
 6. Screenshot both languages in headless Chrome before publishing, and look at the image. A blank output area means a JS error.
+7. The hub `index.html` in the `projects` repo lists every project with its field tag, title, one-line description and link. Newest first, above the `<!-- add new projects above this line -->` marker.
+8. Pick a field each run that the recent runs did not use. Printing and design are covered (PrintCheck, StockPicker, LabelSize, Flyer sizes). Ideas in other fields are listed in `ideas.md`.
 
 ## Publish path
 1. `TOKEN_FILE` = the 0600 file holding the GitHub token (`tools vault write-file`).
-2. `./factory/publish.sh printcheck printcheck "Free print-ready checker"`.
-3. Wait for the Pages build (usually under a minute), then `curl -sI https://ehabgm0.github.io/<repo>/` must return 200 and the page must render.
+2. `./factory/publish-folder.sh ./loan-payment loan-payment "Title" "العنوان" "Description" "الوصف" "Money" "فلوس"`.
+3. Wait for the Pages build (`https://api.github.com/repos/ehabgmagency-del/projects/pages/builds/latest` says `built`, usually under a minute), then load `https://ehabgmagency-del.github.io/projects/<slug>/` in headless Chrome, screenshot it, and look at it. English and `?lang=ar`.
 4. Log the project, URL and date in `log.md`.
+5. Delete the token file.
 
 ## Distribution, honestly
 A GitHub Pages URL ranks slowly and carries little authority. Each project needs a reason for someone to link to it: it solves a real annoyance, it is free, and it works without signup. The reach comes from posting each one where its users are, not from the number of projects.

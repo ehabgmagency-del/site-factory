@@ -16,3 +16,21 @@ Each entry is a separate project, not a page. The bar: a real annoyance, solved 
 12. **QR size calculator** — link length and scan distance in, minimum QR print size out.
 
 Rules for picking the next one: it must be computable without our price list, it must be useful to someone who is not our customer yet, and it must be finishable in one sitting.
+
+## Other fields (the print backlog above is used up: PrintCheck, StockPicker, LabelSize, Flyer sizes)
+
+Pick a field the recent runs did not touch. Each of these is computable without a price list.
+
+- **Health** — sleep-cycle wake times from a bedtime; BMI with waist ratio context; pace from distance and time.
+- **Fitness** — one-rep-max from weight and reps; weekly running volume ramp; hydration from body weight and session length.
+- **Cooking** — baking pan size converter (area scaling with depth); coffee brew ratio; recipe scaling with salt and leavening limits.
+- **Travel** — jet lag plan from time zones and direction; packing weight against an airline allowance; fuel cost and stops for a route.
+- **Study** — spaced-repetition intervals; reading time from word count and level; exam grade needed on the final.
+- **Business** — break-even units from fixed cost, price and variable cost; freelance day rate from target income and billable days; VAT and margin.
+- **Cars** — tyre size and speedometer error; fuel consumption in L/100 km, mpg and cost per km; stopping distance from speed and surface.
+- **Home** — paint litres from wall area, coats and coverage; tile count with wastage; concrete volume for a slab.
+- **Kids** — child clothing and shoe size from height and age ranges (with the ranges shown, not asserted); medicine dose by weight only where a published mg/kg rule exists.
+- **Language** — subtitle reading speed (characters per second) against a standard; word count to speaking time.
+- **Time** — meeting planner across zones with daylight-saving changes; working days between two dates minus holidays.
+- **Units** — any-to-any converter with the exact definitions shown; paper, data and cooking measures in one place.
+- **Sport** — league table from results; pace and split calculator for swimming, running, cycling.
