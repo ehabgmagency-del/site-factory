@@ -43,9 +43,12 @@ card=('<a class="card" href="%s/">\n'
       '      <p data-en="%s" data-ar="%s">%s</p>\n'
       '    </a>\n    ' % (slug, tag, tag_ar, tag, title, title_ar, title, desc, desc_ar, desc))
 assert marker in s, 'hub index marker not found'
-s=s.replace(marker, marker+card+'\n    ', 1)
-open(p,'w',encoding='utf-8').write(s)
-print('card added for', slug)
+if 'href="%s/"' % slug in s:
+    print('card already present for', slug, '- left the existing one alone')
+else:
+    s=s.replace(marker, marker+card+'\n    ', 1)
+    open(p,'w',encoding='utf-8').write(s)
+    print('card added for', slug)
 PY
 
 echo "== 4. regenerate sitemap.xml"
