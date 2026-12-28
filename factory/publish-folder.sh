@@ -34,16 +34,16 @@ import sys, re
 slug, title, title_ar, desc, desc_ar, tag, tag_ar = sys.argv[1:8]
 p='index.html'
 s=open(p, encoding='utf-8').read()
-m=re.search(r'<!--\s*add new projects above this line.*?-->', s, re.S)
-assert m, 'hub index marker not found'
-marker=m.group(0)
+m=re.search(r'(<div class="cards" id="cards">\s*\n)', s)
+assert m, 'hub index cards container not found'
+marker=m.group(1)
 card=('<a class="card" href="%s/">\n'
       '      <span class="tag" data-en="%s" data-ar="%s">%s</span>\n'
       '      <h3 data-en="%s" data-ar="%s">%s</h3>\n'
       '      <p data-en="%s" data-ar="%s">%s</p>\n'
       '    </a>\n    ' % (slug, tag, tag_ar, tag, title, title_ar, title, desc, desc_ar, desc))
 assert marker in s, 'hub index marker not found'
-s=s.replace(marker, card+marker, 1)
+s=s.replace(marker, marker+card+'\n    ', 1)
 open(p,'w',encoding='utf-8').write(s)
 print('card added for', slug)
 PY
