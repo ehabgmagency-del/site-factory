@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Tool</title>
+<meta name="title-en" data-title-en="Demo Tool" data-title-ar="أداة تجريبية">
+<meta name="description" content="A scaffolded project used to prove the factory works from a clean clone.">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/demo-tool/">
+<meta property="og:title" content="Demo Tool">
+<meta property="og:description" content="A scaffolded project used to prove the factory works from a clean clone.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Demo Tool","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A scaffolded project used to prove the factory works from a clean clone.","url":"https://ehabgmagency-del.github.io/demo-tool/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="./"><i></i> Demo Tool</a>
+  <nav><a href="https://www.ehabgmagency.online">EhabGM</a><button class="lang" id="langBtn">العربية</button></nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="Demo Tool" data-ar="أداة تجريبية">Demo Tool</h1>
+  <p class="sub" data-en="A scaffolded project used to prove the factory works from a clean clone." data-ar="أداة مولّدة للتأكد إن المصنع شغال من نسخة نضيفة.">A scaffolded project used to prove the factory works from a clean clone.</p>
+
+  <div class="panel">
+    <!-- tool inputs here: label + input/select pairs inside .grid .g2/.g3 -->
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="How it works" data-ar="How it works">How it works</h2>
+    <p data-en="Write the principle behind the tool here." data-ar="Write the principle behind the tool here.">Write the principle behind the tool here.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM</b> · <span data-en="printing, design and brand studio in Helwan, Cairo." data-ar="مطبعة واستوديو تصميم وهوية في حلوان، القاهرة.">printing, design and brand studio in Helwan, Cairo.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp 01140057253</span></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var T={en:{},ar:{}};
+  var out=document.getElementById('out');
+  function lang(){return document.documentElement.lang==='ar'?'ar':'en';}
+  function isoNums(s){return String(s).replace(/(\d[\d.,\u00d7\u2013\-]*(?:\s?(?:mm|px|DPI|gsm))?)/g,'\u2066$1\u2069');}
+  function render(){ out.innerHTML=''; }
+  document.addEventListener('langchange',render);
+  render();
+})();
+</script>
+</body></html>
