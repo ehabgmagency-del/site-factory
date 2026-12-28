@@ -13,7 +13,7 @@ Rule: one **standalone project** per run, not a page in a bigger site. Each proj
 2. Numbers shown to the user must be computed, not invented. If a fact cannot be computed (a price, a turnaround), the tool does not state it.
 3. English copy and Arabic copy are both written, not machine-flipped. Arabic gets `dir="rtl"` and isolated numerals (`<bdi>` or U+2066/U+2069) so dimensions never reverse.
 4. Minimum content per project: the tool itself, a 2-paragraph explainer of the principle behind it, and a footer with the real address/WhatsApp.
-5. Every page carries the visible credit `Made by EhabGM` / `صنع بواسطة EhabGM` in the footer, and the footer brand reads **EhabGM** alone, never EhabGM & El7elm.
+5. Every page carries the visible credit `Made by EhabGM` / `صنع بواسطة EhabGM` in the footer, and the footer brand reads **EhabGM & El7elm** (the merged brand, `&amp;` in HTML), with the credit line beneath it.
 6. Screenshot both languages in headless Chrome before publishing, and look at the image. A blank output area means a JS error.
 
 ## Publish path
