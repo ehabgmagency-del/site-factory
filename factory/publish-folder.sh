@@ -30,11 +30,13 @@ cp -R "$(cd "$(dirname "$1")" && pwd)/$(basename "$1")/." "$SLUG/"
 
 echo "== 3. add the card to the hub index"
 python3 - "$SLUG" "$TITLE" "$TITLE_AR" "$DESC" "$DESC_AR" "$TAG" "$TAG_AR" <<'PY'
-import sys
+import sys, re
 slug, title, title_ar, desc, desc_ar, tag, tag_ar = sys.argv[1:8]
 p='index.html'
 s=open(p, encoding='utf-8').read()
-marker='<!-- add new projects above this line -->'
+m=re.search(r'<!--\s*add new projects above this line.*?-->', s, re.S)
+assert m, 'hub index marker not found'
+marker=m.group(0)
 card=('<a class="card" href="%s/">\n'
       '      <span class="tag" data-en="%s" data-ar="%s">%s</span>\n'
       '      <h3 data-en="%s" data-ar="%s">%s</h3>\n'
