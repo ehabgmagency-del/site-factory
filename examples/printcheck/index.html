@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintCheck · is your design really print-ready?</title>
+<meta name="title-en" data-title-en="PrintCheck · is your design really print-ready?" data-title-ar="PrintCheck · هل تصميمك جاهز للطباعة فعلاً؟">
+<meta name="description" content="Free print file checker: drop your design and see its real print size at 300 DPI, the pixels a format needs with bleed, and whether it will print sharp or soft.">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/printcheck/">
+<meta property="og:title" content="PrintCheck · is your design really print-ready?">
+<meta property="og:description" content="Drop a design, get its real print size at 300 DPI and the pixels your format needs with bleed.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{--acc:#3b5bdb;--acc-soft:#eef1fd}
+  .drop.on{border-color:var(--acc)}
+  .filebar{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mut);margin-top:10px}
+  .filebar img{width:38px;height:38px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PrintCheck","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Check a design's real print size at 300 DPI and whether it covers a print format with bleed.","url":"https://ehabgmagency-del.github.io/printcheck/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="./"><i></i> PrintCheck</a>
+  <nav>
+    <a href="https://www.ehabgmagency.online" data-en="EhabGM" data-ar="EhabGM">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="Is your design really print-ready?" data-ar="هل تصميمك جاهز للطباعة فعلاً؟">Is your design really print-ready?</h1>
+  <p class="sub" data-en="Drop a design and this tells you the truth: how big it prints at 300 DPI, the pixels your format needs with bleed, and whether it will come out sharp or soft. Nothing is uploaded · it all runs in your browser."
+     data-ar="ارمي التصميم هنا وهي تقولك الحقيقة: هيطلع بحجم كام على 300 نقطة/بوصة، والفرمت محتاج كام بكسل مع القطع، وهل هيطلع نضيف ولا باهت. مفيش حاجة بتترفع · كله بيشتغل جوه المتصفح.">Drop a design and this tells you the truth: how big it prints at 300 DPI, the pixels your format needs with bleed, and whether it will come out sharp or soft. Nothing is uploaded · it all runs in your browser.</p>
+
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="drop" id="drop">
+      <b data-en="Drop a PNG or JPG here" data-ar="اسحب صورة PNG أو JPG هنا">Drop a PNG or JPG here</b>
+      <span data-en="or click to choose a file" data-ar="أو اضغط لاختيار ملف">or click to choose a file</span>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+    <div class="filebar" id="filebar" hidden><img id="thumb" alt=""><span id="fname"></span></div>
+
+    <p class="hint" style="margin:18px 0 8px" data-en="No file? Type the pixel size instead." data-ar="مفيش ملف؟ اكتب مقاس البكسل.">No file? Type the pixel size instead.</p>
+    <div class="row2">
+      <div class="field"><label data-en="Width (pixels)" data-ar="العرض (بكسل)">Width (pixels)</label><input type="number" id="pw" min="1" value="1063"></div>
+      <div class="field"><label data-en="Height (pixels)" data-ar="الطول (بكسل)">Height (pixels)</label><input type="number" id="ph" min="1" value="591"></div>
+    </div>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2 data-en="Why 300 DPI is not a suggestion" data-ar="ليه 300 نقطة/بوصة مش اقتراح">Why 300 DPI is not a suggestion</h2>
+    <p data-en="A screen image has no physical size. A print file does: the same 1000 pixels are sharp on a business card and blurry on an A4 flyer. 300 DPI is the density where photos and text look continuous at reading distance, so the pixels you need are simply the print size in inches multiplied by 300."
+       data-ar="الصورة على الشاشة ملهاش مقاس حقيقي، لكن ملف الطباعة له: نفس الـ1000 بكسل تطلع نضيفة على كارت شخصي وباهتة على فلاير A4. الـ300 نقطة/بوصة هي الكثافة اللي الصور والنص بيبانوا فيها متصلين على مسافة القراية، فالبكسل المطلوب هو مقاس الطباعة بالبوصة × 300.">A screen image has no physical size. A print file does: the same 1000 pixels are sharp on a business card and blurry on an A4 flyer. 300 DPI is the density where photos and text look continuous at reading distance, so the pixels you need are simply the print size in inches multiplied by 300.</p>
+    <h2 style="margin-top:26px" data-en="What bleed is, in one line" data-ar="إيه هو القطع في سطر واحد">What bleed is, in one line</h2>
+    <p data-en="The press prints on a bigger sheet and trims it down. Bleed is the extra 3 mm of background on each side that gets cut off, so a millimetre of drift in the trimming never shows as a white edge. Add 6 mm to both dimensions and you have the real file size."
+       data-ar="الماكينة بتطبع على فرخ أكبر وبعدين بيتقص. القطع هو 3 مم زيادة من كل ناحية بتتشال في القص، عشان أي ميلليمتر انحراف في القص ميبانش كخط أبيض على الحافة. زوّد 6 مم على العرض والطول ويبقى عندك مقاس الملف الحقيقي.">The press prints on a bigger sheet and trims it down. Bleed is the extra 3 mm of background on each side that gets cut off, so a millimetre of drift in the trimming never shows as a white edge. Add 6 mm to both dimensions and you have the real file size.</p>
+    <ul>
+      <li data-en="300 DPI or more: print-ready." data-ar="300 نقطة/بوصة أو أكتر: جاهز للطباعة.">300 DPI or more: print-ready.</li>
+      <li data-en="200–299: usually acceptable for photos, soft for small text." data-ar="200–299: عادةً مقبول للصور، وباهت للنص الصغير.">200–299: usually acceptable for photos, soft for small text.</li>
+      <li data-en="Under 200: it will look blurry, and re-exporting from the original is the only fix." data-ar="أقل من 200: هيطلع باهت، والحل الوحيد إنك تصدّر من الملف الأصلي تاني.">Under 200: it will look blurry, and re-exporting from the original is the only fix.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM</b> · <span data-en="printing, design and brand studio in Helwan, Cairo. Delivery across Greater Cairo, shipping to every governorate in Egypt." data-ar="مطبعة واستوديو تصميم وهوية في حلوان، القاهرة. توصيل لكل القاهرة الكبرى وشحن لكل محافظات مصر.">printing, design and brand studio in Helwan, Cairo. Delivery across Greater Cairo, shipping to every governorate in Egypt.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online" data-en="ehabgmagency.online" data-ar="ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp 01140057253</span></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var FORMATS=[
+    {id:'card', en:'Business card', ar:'كارت شخصي', w:90, h:50},
+    {id:'a6', en:'A6', ar:'A6', w:105, h:148},
+    {id:'a5', en:'A5', ar:'A5', w:148, h:210},
+    {id:'a4', en:'A4', ar:'A4', w:210, h:297},
+    {id:'a3', en:'A3', ar:'A3', w:297, h:420},
+    {id:'label', en:'Square label', ar:'ليبل مربع', w:100, h:100},
+    {id:'a2', en:'A2 poster', ar:'بوستر A2', w:420, h:594}
+  ];
+  var BLEED=3, DPI=300;
+  var T={en:{need:'Needs',size:'Prints at 300 DPI',eff:'Effective DPI',ok:'Print-ready',okT:'This file covers the format at 300 DPI.',warn:'Almost there',warnT:'It will print, but small text and fine lines may look soft.',bad:'Too low',badT:'This file does not have enough pixels. Export it again from the original design.',orient:'Orientation',orientT:'The aspect ratio is far from the chosen format, so part of the image will be cropped.',send:'Send this line to your printer',px:'px',none:'Choose a format above.'},
+        ar:{need:'محتاج',size:'بيطلع على 300 نقطة',eff:'الكثافة الفعلية',ok:'جاهز للطباعة',okT:'الملف ده بيغطي الفرمت على 300 نقطة/بوصة.',warn:'قريب',warnT:'هيطبع، بس النص الصغير والخطوط الرفيعة ممكن تبان باهتة.',bad:'قليل',badT:'الملف مفيهوش بكسل كافي. صدّره تاني من التصميم الأصلي.',orient:'اتجاه',orientT:'نسبة الأبعاد بعيدة عن الفرمت المختار، فهيتقص جزء من الصورة.',send:'ابعت السطر ده للمطبعة',px:'بكسل',none:'اختار فرمت من فوق.'}};
+  var state={fmt:'card', pw:1063, ph:591};
+  var tabs=document.getElementById('tabs'), out=document.getElementById('out');
+  function lang(){return document.documentElement.lang==='ar'?'ar':'en';}
+  function t(k){return T[lang()][k];}
+  function isoNums(s){return String(s).replace(/(\d[\d.,\u00d7\u2013\-]*(?:\s?(?:mm|px|DPI|gsm))?)/g,'\u2066$1\u2069');}
+  function fmt(){return FORMATS.filter(function(f){return f.id===state.fmt;})[0];}
+  function buildTabs(){
+    tabs.innerHTML='';
+    FORMATS.forEach(function(f){
+      var b=document.createElement('button');
+      b.textContent=f[lang()]+' ';
+      var dim=document.createElement('span'); dim.dir='ltr'; dim.textContent=f.w+'×'+f.h; b.appendChild(dim);
+      b.setAttribute('aria-pressed', f.id===state.fmt);
+      b.onclick=function(){state.fmt=f.id;buildTabs();render();};
+      tabs.appendChild(b);
+    });
+  }
+  function render(){
+    var f=fmt(), pw=state.pw, ph=state.ph;
+    if(!pw||!ph){out.innerHTML='<p class="hint">'+t('none')+'</p>';return;}
+    var needW=Math.ceil((f.w+BLEED*2)/25.4*DPI), needH=Math.ceil((f.h+BLEED*2)/25.4*DPI);
+    var dpiW=pw/((f.w+BLEED*2)/25.4), dpiH=ph/((f.h+BLEED*2)/25.4);
+    var eff=Math.min(dpiW,dpiH);
+    var cls = eff>=DPI?'v-ok':(eff>=200?'v-warn':'v-bad');
+    var title = eff>=DPI?t('ok'):(eff>=200?t('warn'):t('bad'));
+    var body = eff>=DPI?t('okT'):(eff>=200?t('warnT'):t('badT'));
+    var aspectFile=pw/ph, aspectFmt=f.w/f.h;
+    var orient = Math.abs(aspectFile-aspectFmt)/aspectFmt > 0.15;
+    var printW=(pw/DPI*25.4), printH=(ph/DPI*25.4);
+    var f2=function(n){return (Math.round(n*10)/10).toLocaleString();};
+    out.innerHTML =
+      '<div class="verdict '+cls+'"><span class="badge">'+title+'</span><div><h3>'+f[lang()]+' <bdi>'+f.w+'×'+f.h+' mm</bdi></h3><p>'+body+
+      (orient?' · <b>'+t('orient')+':</b> '+t('orientT'):'')+'</p></div></div>'+
+      '<div class="kpis">'+
+      '<div class="kpi"><span>'+t('need')+'</span><strong><bdi>'+needW+' × '+needH+'</bdi></strong><small>'+t('px')+' (incl. 3 mm bleed)</small></div>'+
+      '<div class="kpi"><span>'+t('size')+'</span><strong><bdi>'+f2(printW)+' × '+f2(printH)+'</bdi></strong><small>mm</small></div>'+
+      '<div class="kpi"><span>'+t('eff')+'</span><strong><bdi>'+Math.round(eff)+'</bdi></strong><small>DPI</small></div>'+
+      '</div>'+
+      '<pre>'+ isoNums((lang()==='ar'
+        ? 'مقاس: '+f.ar+' · '+'\u2066'+f.w+'×'+f.h+' مم'+'\u2069'+' + 3 مم قطع\nبكسل مطلوب على 300 نقطة: '+needW+'×'+needH+' px\nملفي: '+pw+'×'+ph+' px → '+Math.round(eff)+' DPI'
+        : 'Format: '+f.en+' · '+f.w+'×'+f.h+' mm + 3 mm bleed\nPixels needed at 300 DPI: '+needW+'×'+needH+' px\nMy file: '+pw+'×'+ph+' px → '+Math.round(eff)+' DPI'))+'</pre>';
+  }
+  function setPx(w,h){state.pw=w;state.ph=h;document.getElementById('pw').value=w;document.getElementById('ph').value=h;render();}
+  var file=document.getElementById('file'), drop=document.getElementById('drop');
+  drop.onclick=function(){file.click();};
+  ['dragover','dragenter'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('on');});});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('on');});});
+  drop.addEventListener('drop',function(ev){
+    var f=ev.dataTransfer.files&&ev.dataTransfer.files[0]; if(f) readFile(f);
+  });
+  file.onchange=function(){ if(file.files[0]) readFile(file.files[0]); };
+  function readFile(f){
+    var img=new Image();
+    img.onload=function(){
+      document.getElementById('thumb').src=img.src;
+      document.getElementById('fname').textContent=f.name+' · '+img.naturalWidth+'×'+img.naturalHeight+' px';
+      document.getElementById('filebar').hidden=false;
+      setPx(img.naturalWidth,img.naturalHeight);
+    };
+    img.src=URL.createObjectURL(f);
+  }
+  document.getElementById('pw').oninput=function(){state.pw=+this.value||0;render();};
+  document.getElementById('ph').oninput=function(){state.ph=+this.value||0;render();};
+  document.addEventListener('langchange',function(){buildTabs();render();});
+  var q=new URLSearchParams(location.search);
+  if(q.get('fmt')) state.fmt=q.get('fmt');
+  buildTabs();
+  if(q.get('w')) state.pw=+q.get('w'); if(q.get('h')) state.ph=+q.get('h');
+  document.getElementById('pw').value=state.pw; document.getElementById('ph').value=state.ph;
+  render();
+})();
+</script>
+</body></html>
