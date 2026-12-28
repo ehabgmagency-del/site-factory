@@ -46,6 +46,23 @@ open(p,'w',encoding='utf-8').write(s)
 print('card added for', slug)
 PY
 
+echo "== 4. regenerate sitemap.xml"
+python3 - <<'PY2'
+import os, datetime
+base='https://ehabgmagency-del.github.io/projects/'
+today=datetime.date.today().isoformat()
+urls=[(base,'1.0')]
+for d in sorted(os.listdir('.')):
+    if os.path.isdir(d) and os.path.exists(os.path.join(d,'index.html')):
+        urls.append((base+d+'/','0.8'))
+out=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u,pr in urls:
+    out.append('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>' % (u,today,pr))
+out.append('</urlset>')
+open('sitemap.xml','w',encoding='utf-8').write('\n'.join(out)+'\n')
+print('sitemap:', len(urls), 'urls')
+PY2
+
 echo "== 4. commit and push"
 git config user.email "ehabgm2000@gmail.com"; git config user.name "EhabGM"
 git add -A
