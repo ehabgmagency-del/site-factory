@@ -111,6 +111,7 @@ TOOLS = {
 ORDER = ['water-power', 'build', 'print', 'farm', 'money', 'home', 'health', 'travel', 'study']
 
 EXTERNAL = {'printcheck', 'stockpicker', 'labelsize', 'flyer-sizes'}
+EXTERNAL_TITLES = {'printcheck': 'PrintCheck', 'stockpicker': 'StockPicker', 'labelsize': 'LabelSize', 'flyer-sizes': 'Flyer sizes'}
 
 
 def read(path):
@@ -139,7 +140,11 @@ def url_of(slug):
 def related(slug):
     cat = TOOLS[slug][0]
     same = [s for s in TOOLS if TOOLS[s][0] == cat and s != slug and (s in existing or s in EXTERNAL)]
-    return same[:3]
+    if not same:
+        return []
+    i = list(TOOLS).index(slug) if slug in TOOLS else 0
+    same.sort(key=lambda s: (list(TOOLS).index(s) - i) % len(TOOLS))
+    return same[:4]
 
 
 def graph(slug, name_ar, desc_ar, en_title, ar_title):
@@ -175,24 +180,33 @@ def graph(slug, name_ar, desc_ar, en_title, ar_title):
     return '<script type="application/ld+json">\n' + json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False) + '\n</script>'
 
 
-def links_block(slug):
+def links_block(slug, ar=False):
     cat = TOOLS[slug][0]
     rel = related(slug)
+    suffix = 'ar/' if ar else ''
+    def href_of(s):
+        if s in EXTERNAL:
+            return 'https://ehabgmagency-del.github.io/%s/%s' % (s, suffix)
+        return '../%s/%s' % (s, suffix)
+    def en_name_of(s):
+        return EXTERNAL_TITLES.get(s) or title_of(s).split(' · ')[0]
     items = ''.join(
-        '<a href="../%s/" data-en="%s" data-ar="%s">%s</a>' % (
-            s, html.escape(title_of(s).split(' · ')[0]), html.escape(TOOLS[s][1] or s), html.escape(TOOLS[s][1] or s))
+        '<a href="%s" data-en="%s" data-ar="%s">%s</a>' % (
+            href_of(s), html.escape(en_name_of(s)), html.escape(TOOLS[s][1] or s), html.escape(TOOLS[s][1] or s))
         for s in rel)
+    back = ('<a href="../" data-en="All tools" data-ar="كل الأدوات">كل الأدوات</a>'
+            '<a href="../#%s" data-en="Category: %s" data-ar="القسم: %s">القسم: %s</a>' % (
+                cat, html.escape(CATS[cat][1]), html.escape(CATS[cat][0]), html.escape(CATS[cat][0])))
     return ('<!--seo-links-->'
             '<section class="byline" style="margin:34px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fbfbfd">'
-            '<p style="margin:0 0 10px;font-size:14.5px;line-height:1.6" '
+            '<h2 style="margin:0 0 10px;font-size:16px" data-en="More tools in this category" data-ar="أدوات تانية في نفس القسم">أدوات تانية في نفس القسم</h2>'
+            '<p style="margin:0 0 14px;font-size:14.5px;line-height:1.7;display:flex;gap:16px;flex-wrap:wrap">%s</p>'
+            '<p style="margin:0 0 12px;font-size:14px;line-height:1.7;display:flex;gap:16px;flex-wrap:wrap">%s</p>'
+            '<p style="margin:0;font-size:14.5px;line-height:1.6" '
             'data-en="Made by EhabGM, the print and design studio in Helwan, Cairo that builds these tools between jobs. Every number is computed in your browser: nothing is sent anywhere and there is no signup." '
             'data-ar="الأداة دي صنعها EhabGM، مطبعة واستوديو تصميم في حلوان، القاهرة، وبيعمل الأدوات دي بين الشغل. كل رقم بيتحسب جوه المتصفح: مفيش حاجة بتتبعت ولا فيه تسجيل.">'
             'Made by EhabGM, the print and design studio in Helwan, Cairo that builds these tools between jobs. Every number is computed in your browser: nothing is sent anywhere and there is no signup.</p>'
-            '<p style="margin:0;font-size:14px" data-en="Related: " data-ar="أدوات قريبة: ">Related: </p>'
-            '<p style="margin:8px 0 0;font-size:14px;display:flex;gap:14px;flex-wrap:wrap">%s'
-            '<a href="../" data-en="All tools" data-ar="كل الأدوات">All tools</a>'
-            '<a href="%s" data-en="EhabGM services" data-ar="خدمات EhabGM">EhabGM services</a></p>'
-            '</section><!--/seo-links-->' % (items, AGENCY))
+            '</section><!--/seo-links-->' % (items, back))
 
 
 def inject(slug, path, ar):
@@ -204,7 +218,7 @@ def inject(slug, path, ar):
     s = re.sub(r'<!--seo-graph-->.*?<!--/seo-graph-->', '', s, flags=re.S)
     s = s.replace('</head>', '<!--seo-graph-->' + g + '<!--/seo-graph-->\n</head>', 1)
     s = re.sub(r'<!--seo-links-->.*?<!--/seo-links-->', '', s, flags=re.S)
-    block = links_block(slug)
+    block = links_block(slug, ar)
     if '<footer class="site">' in s:
         s = s.replace('<footer class="site">', block + '\n\n<footer class="site">', 1)
     else:
@@ -263,9 +277,10 @@ for cat in ORDER:
                 esc(r['hay']), r['en'], esc(r['en_name']), esc(r['ar_name']), esc(r['ar_name']),
                 esc(r['ar_desc']), esc(r['ar_desc']), esc(r['ar_desc']),
                 ar_link, r['en']))
-    sections.append('<section id="%s" class="sec"><h2><span data-en="%s" data-ar="%s">%s</span>'
+    ar_anchor = CATS[cat][0].replace(' ', '-')
+    sections.append('<a id="%s"></a><section id="%s" class="sec"><h2><span data-en="%s" data-ar="%s">%s</span>'
                     '<small>%d</small></h2><div class="cards">%s</div></section>' % (
-                        cat, CATS[cat][1], CATS[cat][0], CATS[cat][0], len(items), ''.join(cards)))
+                        ar_anchor, cat, CATS[cat][1], CATS[cat][0], CATS[cat][0], len(items), ''.join(cards)))
 
 item_list = [{'@type': 'ListItem', 'position': i + 1, 'name': r['ar_name'], 'url': r['en']}
              for i, r in enumerate(rows)]
