@@ -13,7 +13,7 @@ import os, re, shutil, sys
 from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = 'https://ehabgmagency-del.github.io/projects/'
+BASE = os.environ.get('AR_BASE', 'https://ehabgmagency-del.github.io/projects/')
 VOID = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
 TEXTY = {'h1','h2','h3','h4','p','span','div','label','option','a','li','strong','em','small','b','i','button','td','th','title'}
 
