@@ -162,6 +162,16 @@ def main(proj_dir):
                 '<link rel="canonical" href="%s">' % (BASE + slug + '/ar/'), ar, count=1)
     open(os.path.join(ar_dir, 'index.html'), 'w', encoding='utf-8').write(ar)
 
+    # --- Arabic FAQPage from <project>/faq-ar.json, when the project ships one
+    faq = os.path.join(proj_dir, 'faq-ar.json')
+    if os.path.exists(faq):
+        arfaq = open(faq, encoding='utf-8').read().strip()
+        def _swap(m):
+            return m.group(0) if 'FAQPage' not in m.group(1) else '<script type="application/ld+json">\n' + arfaq + '\n</script>'
+        ar, n = re.subn(r'<script type="application/ld\+json">(.*?)</script>', _swap, ar, flags=re.S)
+        print('  faq-ar applied (%d ld blocks scanned)' % n)
+    open(os.path.join(ar_dir, 'index.html'), 'w', encoding='utf-8').write(ar)
+
     # --- the Arabic copy must default to Arabic whatever is in localStorage
     i18n = os.path.join(ar_dir, 'i18n.js')
     if os.path.exists(i18n):

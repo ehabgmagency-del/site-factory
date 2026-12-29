@@ -10,6 +10,7 @@
 #
 # No `git remote add` here: the repo is cloned, so origin already exists.
 set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
 PROJ="${1:?project dir}"; SLUG="${2:?slug}"
 TITLE="${3:?title EN}"; TITLE_AR="${4:?title AR}"
 DESC="${5:?description EN}"; DESC_AR="${6:?description AR}"
@@ -29,7 +30,7 @@ rm -rf "$SLUG"; mkdir -p "$SLUG"
 cp -R "$(cd "$(dirname "$1")" && pwd)/$(basename "$1")/." "$SLUG/"
 
 echo "== 3. rebuild the hub, the SEO graph and the sitemap"
-python3 "$(dirname "$0")/rebuild-site.py" "$WORK/repo"
+python3 "$HERE/rebuild-site.py" "$WORK/repo"
 
 echo "== 4. sitemap written by rebuild-site.py"
 
