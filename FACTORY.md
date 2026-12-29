@@ -32,3 +32,20 @@ A GitHub Pages URL ranks slowly and carries little authority. Each project needs
 
 ## Cadence
 One project per run with a review gate at the start. Three to four a day is sustainable; one an hour produces filler.
+
+## Two languages, two URLs (rule from 29 Dec 2026)
+
+The market is Egyptian, so the Arabic page is the product, not a toggle. Every project ships **two pages**:
+
+- `https://ehabgmagency-del.github.io/projects/<slug>/` - English, as before.
+- `https://ehabgmagency-del.github.io/projects/<slug>/ar/` - the same tool and the same structure, with the Arabic copy inlined into the HTML (so a crawler reads Arabic, not a JS string), `lang="ar" dir="rtl"`, its own Arabic `<title>`, description, canonical and Open Graph tags.
+
+Both pages carry `hreflang` alternates (`en`, `ar`, `x-default`) and the sitemap lists each URL separately with `xhtml:link` alternates.
+
+**Build it:** `python3 factory/make-ar.py <project-dir> [...]` reads the Arabic copy that already lives in each element's `data-ar`, takes the Arabic title and description from `factory/ar-meta.tsv` (one row per slug: `slug<TAB>title<TAB>description`), writes `<project-dir>/ar/`, and adds the alternates to the English page. Then `factory/publish-folder.sh` as usual - it copies the `ar/` folder and writes the paired sitemap entries.
+
+**Arabic voice:** Egyptian Arabic, the words a customer actually types - "حاسبة تكلفة الطباعة", "مقاس الفلاير بالسنتيمتر", "حاسبة الطرمبة" - not fusha. The `<title>` and description are the search surface, so they lead with the search term, not the brand.
+
+**Backfill order** (services first, everything else stays English until it is done): paper-weight, sign-legibility, print-cost, flyer-sizes, fabric-yardage, duct-air, well-pump, concrete-slab, tile-calculator, loan-payment, break-even. Done so far: all of them except flyer-sizes, which lives in its own pre-rule repo.
+
+**Arabic formula lines:** never mix Arabic prose and a Latin expression in one run. The prose is one sentence with isolated numbers, and the formula sits on its own line inside `<span class="fxl" dir="ltr">`, with the whole expression left to right, so a superscript stays on its own operand.

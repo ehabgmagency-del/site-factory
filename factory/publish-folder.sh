@@ -51,18 +51,31 @@ else:
     print('card added for', slug)
 PY
 
-echo "== 4. regenerate sitemap.xml"
+echo "== 4. regenerate sitemap.xml (English and Arabic, with alternates)"
 python3 - <<'PY2'
 import os, datetime
 base='https://ehabgmagency-del.github.io/projects/'
 today=datetime.date.today().isoformat()
-urls=[(base,'1.0')]
+urls=[(base,'1.0',None)]
 for d in sorted(os.listdir('.')):
     if os.path.isdir(d) and os.path.exists(os.path.join(d,'index.html')):
-        urls.append((base+d+'/','0.8'))
-out=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for u,pr in urls:
-    out.append('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>' % (u,today,pr))
+        en=base+d+'/'; ar=base+d+'/ar/'
+        if os.path.exists(os.path.join(d,'ar','index.html')):
+            urls.append((en,'0.9',(en,ar)))
+            urls.append((ar,'0.9',(en,ar)))
+        else:
+            urls.append((en,'0.8',None))
+out=['<?xml version="1.0" encoding="UTF-8"?>',
+     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for u,pr,alt in urls:
+    if alt:
+        en,ar=alt
+        out.append('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>'
+                   '<xhtml:link rel="alternate" hreflang="en" href="%s"/>'
+                   '<xhtml:link rel="alternate" hreflang="ar" href="%s"/>'
+                   '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>' % (u,today,pr,en,ar,en))
+    else:
+        out.append('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>' % (u,today,pr))
 out.append('</urlset>')
 open('sitemap.xml','w',encoding='utf-8').write('\n'.join(out)+'\n')
 print('sitemap:', len(urls), 'urls')
