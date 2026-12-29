@@ -57,3 +57,7 @@ Both pages carry `hreflang` alternates (`en`, `ar`, `x-default`) and the sitemap
 ## Every input must move an output (Dec 29, 2026)
 
 An input that changes nothing is worse than a wrong number: the visitor changes it, sees the same answer, and stops trusting the whole tool. Before publishing, vary every input on the form to two different values (and try its min and max, because clamping can hide a live input) with all tabs open, and diff the rendered output. If nothing moves, either wire it into the maths where the domain says it belongs, or delete the field. Conditional fields are fine when a selector reveals them - that is a shape or mode choice, not a dead input.
+
+## A count you buy is rounded up, and the cost uses that same number (Dec 29, 2026)
+
+Anything sold in whole units - bottles, boards, rolls, boxes, bags, cans, sheets, tiles, blocks, screws, reams, packets, frames - is bought as a whole number, so the number on the page and the number in the cost have to be the same one: round the count up first, then multiply. Showing 142 bottles while charging for 141.2 makes the reader do the sum in their head, get a different answer, and stop trusting the tool. Carry the bought count in the result object (botBuy, reams, boxes, buy) and use it in every cost line and every table row, not the raw fraction. Where the fractional number is worth seeing, show it as a separate line labelled as what the job needs, never as what the buyer pays for.
