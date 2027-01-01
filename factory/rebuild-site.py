@@ -12,6 +12,8 @@ BASE = 'https://ehabgmagency-del.github.io/projects/'
 AGENCY = 'https://www.ehabgmagency.online'
 WHATS = 'https://wa.me/201022679250'
 
+SAME_AS = ['https://www.tiktok.com/@ehabgm']  # only links verified live; never add an unconfirmed one
+
 CATS = {
  'water-power': ('مية وكهربا', 'Water & power'),
  'build':       ('بناء وتشطيب', 'Building & finishing'),
@@ -156,11 +158,12 @@ def graph(slug, name_ar, desc_ar, en_title, ar_title):
         'alternateName': 'EhabGM Agency', 'url': AGENCY,
         'founder': {'@id': AGENCY + '/#ehab'},
         'contactPoint': {'@type': 'ContactPoint', 'telephone': '+201022679250', 'contactType': 'customer service', 'areaServed': 'EG'},
-        'sameAs': [AGENCY],
+        'sameAs': [AGENCY] + SAME_AS,
     }, {
         '@type': 'Person', '@id': AGENCY + '/#ehab', 'name': 'Ehab Mohamed',
         'jobTitle': 'Founder, EhabGM Agency', 'url': AGENCY,
         'worksFor': {'@id': AGENCY + '/#org'},
+        'sameAs': SAME_AS,
     }, {
         '@type': 'WebApplication', 'name': en_title, 'alternateName': ar_title,
         'url': url, 'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Any',
@@ -291,7 +294,8 @@ hub_schema = json.dumps({'@context': 'https://schema.org', '@graph': [
                          'target': {'@type': 'EntryPoint', 'urlTemplate': BASE + '?q={search_term_string}'},
                          'query-input': 'required name=search_term_string'}},
     {'@type': 'Organization', 'name': 'EhabGM & El7elm', 'url': AGENCY,
-     'founder': {'@type': 'Person', 'name': 'Ehab Mohamed'},
+     'sameAs': SAME_AS,
+     'founder': {'@type': 'Person', 'name': 'Ehab Mohamed', 'sameAs': SAME_AS},
      'contactPoint': {'@type': 'ContactPoint', 'telephone': '+201022679250', 'contactType': 'customer service'}},
     {'@type': 'ItemList', 'name': 'أدوات EhabGM', 'numberOfItems': len(item_list), 'itemListElement': item_list},
 ]}, ensure_ascii=False)
