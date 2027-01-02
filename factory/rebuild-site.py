@@ -9,7 +9,7 @@ import os, re, sys, json, html
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 BASE = 'https://ehabgmagency-del.github.io/projects/'
-AGENCY = 'https://www.ehabgmagency.online'
+AGENCY = 'https://www.ehabgm.space'
 WHATS = 'https://wa.me/201022679250'
 
 SAME_AS = ['https://www.tiktok.com/@ehabgm']  # only links verified live; never add an unconfirmed one
@@ -345,7 +345,7 @@ hub = '''<!doctype html>
 <header class="bar"><div class="wrap">
   <a class="logo" href="./"><i></i> EhabGM tools</a>
   <nav>
-    <a href="https://www.ehabgmagency.online" data-en="EhabGM" data-ar="EhabGM">EhabGM</a>
+    <a href="https://www.ehabgm.space" data-en="EhabGM" data-ar="EhabGM">EhabGM</a>
     <button class="lang" id="langBtn">English</button>
   </nav>
 </div></header>
@@ -369,9 +369,9 @@ hub = '''<!doctype html>
 <footer class="site"><div class="wrap">
   <div class="row">
     <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, advertising, marketing and digital services, Helwan, Cairo." data-ar="طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.">طباعة وإعلان وتسويق وخدمات رقمية، حلوان، القاهرة.</span></div>
-    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
+    <div><a href="https://www.ehabgm.space/contact" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">اطلب عرض سعر ←</a></div>
   </div>
-  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgm.space">ehabgm.space</a> · <span>WhatsApp <a href="https://wa.me/201022679250">+20 1022679250</a></span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
   <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">صنع بواسطة EhabGM</div>
 </div></footer>
 <script>
